@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k$ be a field and $A=\\bigoplus_{i\\in\\mathbb{Z}} A_i$ a locally finite, standard graded, semiconnected $k$-algebra.",
+      "id": "field-algebra-grading",
+      "lean_fragment": "∀ (k A : Type 0) [Field k] [Ring A] [Algebra k A]\n    (g : ℤ → Submodule k A) [GradedAlgebra g],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Semiconnected means that $A_i=0$ for every $i<0$ and $A_0$ is semisimple.",
+      "id": "semiconnected",
+      "lean_fragment": "(∀ i < 0, g i = ⊥) →\n    IsSemisimpleRing (g 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Standard graded means that $A$ is generated as a $k$-algebra by $A_0\\cup A_1$.",
+      "id": "standard-generation",
+      "lean_fragment": "Algebra.adjoin k ((g 0 : Set A) ∪ (g 1 : Set A)) = ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Local finiteness means that $\\dim_k A_i$ is finite for every $i\\in\\mathbb{Z}$.",
+      "id": "local-finiteness",
+      "lean_fragment": "(∀ i, Module.Finite k (g i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $J$ be a two-sided ideal of $A$ with $\\dim_k(A/J)=\\dim_k(A_0)$.",
+      "id": "two-sided-ideal",
+      "lean_fragment": "∀ (J : Ideal A) [J.IsTwoSided],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $J$ be a two-sided ideal of $A$ with $\\dim_k(A/J)=\\dim_k(A_0)$.",
+      "id": "scalar-dimension",
+      "lean_fragment": "Module.rank k (A ⧸ J) = Module.rank k (g 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the canonical composite $A_0\\hookrightarrow A\\twoheadrightarrow A/J$ be an isomorphism of $k$-algebras, so that $J$ is split with respect to the given grading?",
+      "id": "canonical-split-map",
+      "lean_fragment": "Function.Bijective ((Ideal.Quotient.mkₐ k J).comp (SetLike.GradeZero.subalgebra g).val)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b38db58924a3b1ef22205b60688efaa6ded686c2",
+  "reading": {
+    "en": {
+      "contribution": "The target states the affirmative implication using the canonical quotient homomorphism on degree zero, with the field and algebra carriers in Type 0.",
+      "credit": "Darius Dramburg posed Question 6.1 in arXiv:2609.03288v1. The fixed TrureTuring declaration result gives the Lean refutation over the rationals.",
+      "motivation": "The transported ideals in Proposition 4.7 split. Question 6.1 asks whether equal scalar dimension alone forces splitting for any two-sided ideal of an algebra with the same grading assumptions.",
+      "statement": "Let $k$ be a field and $A=\\bigoplus_{i\\in\\mathbb{Z}} A_i$ a locally finite, standard graded, semiconnected $k$-algebra. Let $J$ be a two-sided ideal of $A$ with $\\dim_k(A/J)=\\dim_k(A_0)$. Must the canonical composite $A_0\\hookrightarrow A\\twoheadrightarrow A/J$ be an isomorphism of $k$-algebras, so that $J$ is split with respect to the given grading?",
+      "title": "Dramburg’s Question 6.1 on split ideals in graded semiconnected algebras"
+    },
+    "zh": {
+      "contribution": "冻结目标用自然商代数同态在零次分量上的双射性表述原问的肯定断言，域与代数的载体位于 Type 0。",
+      "credit": "Darius Dramburg 在 arXiv:2609.03288v1 中提出第 6.1 问。TrureTuring 固定声明 result 给出有理数域上的 Lean 否证。",
+      "motivation": "命题 4.7 证明由同构传送得到的理想分裂。第 6.1 问询问，在同样的分次条件下，商与零次分量的底域维数相等是否足以保证任意双边理想分裂。",
+      "statement": "设 $k$ 为域，$A=\\bigoplus_{i\\in\\mathbb{Z}} A_i$ 是局部有限、标准分次的半连通 $k$-代数。设 $J$ 是 $A$ 的双边理想，且 $\\dim_k(A/J)=\\dim_k(A_0)$。自然复合映射 $A_0\\hookrightarrow A\\twoheadrightarrow A/J$ 是否必为 $k$-代数同构，从而 $J$ 关于给定分次是分裂理想？",
+      "title": "Dramburg 第 6.1 问：分次半连通代数中的分裂理想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-072418-15AB-dramburg-2026-question-6-1-split-ideals",
+  "review_scope": {
+    "boundary_cases": "Zero pieces and algebras concentrated in degree zero are covered. Nonhomogeneous ideals are allowed. Equality with the finite degree-zero rank ensures a finite quotient rank.",
+    "correspondence": {
+      "conclusion": "The same canonical composite of algebra homomorphisms is bijective, which makes it an isomorphism as in Definition 4.1.",
+      "correspondence": "The two decoded language versions use the same grading, scalar dimension equality and canonical map. The frozen target uses the rank of each underlying k-vector space and the bijectivity of the composite.",
+      "definitions": "Definition 1.1 on page 1 gives the three grading conditions. Definition 4.1 on page 4 defines splitting by the canonical composite of the zero-degree inclusion and the quotient map.",
+      "hypotheses": "An integer-graded unital k-algebra has zero negative pieces, a semisimple degree-zero ring, standard generation in degrees zero and one and finite-dimensional pieces. J is a two-sided ideal with the stated rank equality.",
+      "reviewer": "site-review-p1lJfJrfMpI8UDI6She5jtJtE1DHXnP3w2AtVW22Q1o",
+      "scope": "The target records the affirmative statement of Question 6.1 for Type 0 carriers. Proposition 4.7 concerns transported ideals. The fixed rational witness suffices to refute the paper’s universal assertion.",
+      "source_statement": "Question 6.1 on page 9 asks whether every ideal with the indicated scalar codimension splits under standard grading, local finiteness and semiconnectedness."
+    },
+    "dependencies": "The target imports four Mathlib modules for dimensions, graded algebra, semisimplicity and ideal quotients. The separate disproof imports the pinned TrureTuring certificate.",
+    "domains": "The field and algebra carriers are in Type 0. The grading is internal and indexed by the integers. Each ideal is two-sided and its quotient has the induced k-algebra structure.",
+    "nonvacuity": "The usual grading on ℚ[X] with ideal generated by X meets the hypotheses. The prior refutation supplies an admissible rational example whose map fails injectivity.",
+    "preparer": "site-publication-b38db58924a3b1ef22205b60688efaa6ded686c2",
+    "reviewer": "site-review-p1lJfJrfMpI8UDI6She5jtJtE1DHXnP3w2AtVW22Q1o",
+    "source_sha256": "ac1a5d64671e1eb9d2ae41fe1fb2e521f459d6d39067496dae6e715a13dcdf3e",
+    "target_digest": "6931208bc49209f1948de55a970bbc67df4569a3259d4640495862a3253af160"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Darius Dramburg"
+    ],
+    "locator": "§6, Question 6.1, printed p. 9 (PDF p. 9).",
+    "path": "README.md",
+    "prior_credit": "Darius Dramburg posed Question 6.1. The cited TrureTuring result gives a Lean refutation using an algebra over the rationals.",
+    "revision": "b38db58924a3b1ef22205b60688efaa6ded686c2",
+    "sha256": "ac1a5d64671e1eb9d2ae41fe1fb2e521f459d6d39067496dae6e715a13dcdf3e"
+  },
+  "source_digest": "ac1a5d64671e1eb9d2ae41fe1fb2e521f459d6d39067496dae6e715a13dcdf3e",
+  "sources": {
+    "README.md": {
+      "sha256": "ac1a5d64671e1eb9d2ae41fe1fb2e521f459d6d39067496dae6e715a13dcdf3e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Dimension.Constructions\nimport Mathlib.RingTheory.GradedAlgebra.Basic\nimport Mathlib.RingTheory.SimpleModule.Basic\nimport Mathlib.RingTheory.Ideal.Quotient.Operations\n\nopen DirectSum\n\n/-- Dramburg's Question 6.1, with the field and algebra in Type 0. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k A : Type 0) [Field k] [Ring A] [Algebra k A]\n    (g : ℤ → Submodule k A) [GradedAlgebra g],\n    (∀ i < 0, g i = ⊥) →\n    IsSemisimpleRing (g 0) →\n    Algebra.adjoin k ((g 0 : Set A) ∪ (g 1 : Set A)) = ⊤ →\n    (∀ i, Module.Finite k (g i)) →\n    ∀ (J : Ideal A) [J.IsTwoSided],\n      Module.rank k (A ⧸ J) = Module.rank k (g 0) →\n      Function.Bijective ((Ideal.Quotient.mkₐ k J).comp (SetLike.GradeZero.subalgebra g).val)\n",
+    "state": "preparing",
+    "target_digest": "6931208bc49209f1948de55a970bbc67df4569a3259d4640495862a3253af160"
+  },
+  "target_id": "proposition"
+}
