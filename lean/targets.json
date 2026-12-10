@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-072418-15AB-dramburg-2026-question-6-1-split-ideals",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $k$ be a field and $A=\\bigoplus_{i\\in\\mathbb{Z}} A_i$ a locally finite, standard graded, semiconnected $k$-algebra. Let $J$ be a two-sided ideal of $A$ with $\\dim_k(A/J)=\\dim_k(A_0)$. Must the canonical composite $A_0\\hookrightarrow A\\twoheadrightarrow A/J$ be an isomorphism of $k$-algebras, so that $J$ is split with respect to the given grading?",
+          "title": "Dramburg’s Question 6.1 on split ideals in graded semiconnected algebras",
+          "value": "Equal finite dimensions make the canonical map an isomorphism once it is injective. The question asks whether scalar codimension forces $J\\cap A_0=0$."
+        },
+        "zh": {
+          "statement": "设 $k$ 为域，$A=\\bigoplus_{i\\in\\mathbb{Z}} A_i$ 是局部有限、标准分次的半连通 $k$-代数。设 $J$ 是 $A$ 的双边理想，且 $\\dim_k(A/J)=\\dim_k(A_0)$。自然复合映射 $A_0\\hookrightarrow A\\twoheadrightarrow A/J$ 是否必为 $k$-代数同构，从而 $J$ 关于给定分次是分裂理想？",
+          "title": "Dramburg 第 6.1 问：分次半连通代数中的分裂理想",
+          "value": "两端的有限维数相等，因此自然映射一旦单射就是同构。本题询问作为向量空间的余维条件能否保证 $J\\cap A_0=0$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Darius Dramburg"
+        ],
+        "locator": "§6, Question 6.1, printed p. 9 (PDF p. 9).",
+        "path": "README.md",
+        "prior_credit": "Darius Dramburg posed Question 6.1. The cited TrureTuring result gives a Lean refutation using an algebra over the rationals.",
+        "revision": "b38db58924a3b1ef22205b60688efaa6ded686c2",
+        "sha256": "ac1a5d64671e1eb9d2ae41fe1fb2e521f459d6d39067496dae6e715a13dcdf3e"
+      },
+      "state": "preparing",
+      "target_digest": "6931208bc49209f1948de55a970bbc67df4569a3259d4640495862a3253af160"
+    }
+  }
 }
